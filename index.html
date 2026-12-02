@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>삼국지 그림 백과 · 전투와 인물</title>
+<style>
+:root{--ink:#202138;--cream:#fbf4e3;--red:#a6352b;scroll-padding-top:90px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Malgun Gothic",system-ui,sans-serif}
+a{color:inherit}
+button,summary{cursor:pointer;font:inherit}
+:focus-visible{outline:3px solid #6931b8;outline-offset:4px}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:3;color:#fff8e7;background:#24233a;border-bottom:3px solid #f4bf57}
+nav{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;min-height:64px;padding:.5rem 0}
+nav a{text-decoration:none;font-weight:800}
+nav div{display:flex;gap:clamp(.6rem,3vw,1.75rem);font-size:.9rem}
+.hero{background:#29263d;color:#fff8e7;padding:clamp(2rem,6vw,5rem) 0;border-bottom:5px solid #dc9c3d}
+.hero-grid{display:grid;grid-template-columns:1fr 1.35fr;align-items:center;gap:clamp(1rem,4vw,3rem)}
+.kicker{color:#f8c461;font-weight:900;margin:0}
+h1{font-size:clamp(2.85rem,7.2vw,6.15rem);line-height:1.02;letter-spacing:-.095em;margin:.45rem 0 1rem}
+h2{font-size:clamp(2rem,5vw,3.15rem);letter-spacing:-.08em;margin:0 0 .65rem}
+h3{font-size:1.55rem;letter-spacing:-.05em;margin:.35rem 0 .5rem}
+p{line-height:1.65;margin:.4rem 0 1rem}
+.hero p:not(.kicker){max-width:29ch}
+.cta{display:inline-block;text-decoration:none;color:var(--ink);background:#ffd16c;border:2px solid #1c192a;border-radius:10px;padding:.7rem 1rem;font-weight:900;box-shadow:3px 4px #171423}
+canvas{display:block;width:100%;height:auto;background:#ecd19b}
+.hero canvas{border:3px solid #151322;border-radius:18px;box-shadow:6px 6px #171423}
+section{padding:2.8rem 0}
+section + section{border-top:1px solid #bdac8e}
+.jump,.filters{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0 1.45rem}
+.jump a,.filters button,.options button{padding:.52rem .78rem;border-radius:9px;border:2px solid var(--ink);background:#fffaf1;color:var(--ink);font-weight:800;text-decoration:none}
+.filters button[aria-pressed=true],.options button[aria-pressed=true]{background:#ffd16c;box-shadow:0 3px var(--ink)}
+.battles{display:grid;grid-template-columns:1fr 1fr;gap:1.35rem}
+.battle,.person,.note,.quiz{background:#fffcf6;border:2px solid var(--ink);border-radius:16px;box-shadow:0 4px var(--ink);overflow:hidden}
+.battle canvas{border-bottom:2px solid var(--ink)}
+.copy,.person,.note,.quiz{padding:1rem 1.15rem}
+.year{display:inline-block;background:#f8dca2;padding:.18rem .52rem;border-radius:6px;font-weight:900}
+.teams{color:#5a4152;font-weight:800;margin:.25rem 0 .85rem}
+.steps{margin:0;display:grid;gap:.65rem}
+.steps div{display:grid;grid-template-columns:2.7rem 1fr;gap:.55rem}
+.steps dt{font-weight:900;color:#8e2d23}
+.steps dd{margin:0;line-height:1.5}
+details{margin-top:.9rem;border-top:1px solid #c5bbaa;padding-top:.65rem}
+summary{font-weight:800}
+details p{margin:.55rem 0 .2rem}
+.people,.kingdoms{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem}
+.person[data-team="위"],.wei{background:#e0eef9}
+.person[data-team="촉"],.shu{background:#e2f1d8}
+.person[data-team="오"],.wu{background:#fce3da}
+.person[data-team="후한"]{background:#f1e7fa}
+.person[hidden]{display:none}
+.person p,.note p{margin-bottom:.2rem}
+.person a{display:inline-block;margin-top:.55rem;font-weight:bold}
+.crest{display:inline-grid;place-items:center;width:2.05rem;height:2.05rem;border:2px solid;border-radius:50%;font-weight:900;background:#fffaf0}
+.quiz fieldset{border:0;border-bottom:1px solid #c5bbaa;margin:0 0 1rem;padding:0 0 .55rem;min-width:0}
+.quiz fieldset:last-child{margin:0;border:0}
+legend{font-weight:900;padding-bottom:.45rem}
+.options{display:flex;flex-wrap:wrap;gap:.4rem}
+.feedback{min-height:1.65em;margin:.35rem 0}
+footer{padding:0 0 2.5rem;font-size:.9rem}
+@media(max-width:720px){.hero-grid,.battles{grid-template-columns:1fr}.people,.kingdoms{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:390px){.people,.kingdoms{grid-template-columns:1fr}}
+@media print{header{position:static}.battle,.person{break-inside:avoid}}
+</style>
+<style id="red-check-style">
+#red-check{scroll-margin-top:5rem}
+.red-table-scroll{overflow-x:auto;border:1px solid #c5bbaa;border-radius:.8rem;background:#fffdf8}
+.red-table-scroll:focus-visible{outline:3px solid #3e6949;outline-offset:2px}
+.red-table{width:100%;min-width:42rem;border-collapse:collapse;text-align:left}
+.red-table th,.red-table td{padding:.65rem .85rem;border-bottom:1px solid #ded6c7;vertical-align:top}
+.red-table thead th{background:#f3ead8}
+.red-table tbody th{font-weight:650}
+.red-table tbody tr:nth-child(even){background:#faf5eb}
+.red-table tbody tr:last-child>*{border-bottom:0}
+.red-table .red-result{text-align:right;white-space:nowrap}
+.red-mark{display:inline-flex;align-items:center;gap:.38rem;padding:.14rem .55rem;border-radius:1rem;font-weight:800;white-space:nowrap}
+.red-mark::before{content:"";width:.56rem;height:.56rem;border-radius:50%;background:currentColor}
+.red-mark.g{background:#dcf3e3;color:#16582c}
+.red-mark.y{background:#fff0b6;color:#694a00}
+.red-mark.r{background:#ffe0df;color:#892323}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="차례"><a href="#top">삼국지 그림 백과</a><div><a href="#battles">전투</a><a href="#people">인물</a><a href="#kingdoms">세 나라</a><a href="#quiz">퀴즈</a><a href="#red-check">사실 검증</a></div></nav></header>
+<main id="top">
+<div class="hero"><div class="wrap hero-grid"><div><p class="kicker">다섯 살부터 보는 역사 그림책</p><h1>삼국지<br>그림 백과</h1><p>큰 강에서는 배들이 만났어요. 북쪽 들판에서는 조조와 원소가 맞섰어요. 그날 무슨 일이 있었는지 함께 볼까요?</p><a class="cta" href="#battles">전투 이야기 보기 ↓</a></div><figure style="margin:0"><canvas id="cover" width="700" height="360" role="img" aria-label="달빛 아래 강 위로 배들이 다가오는 모습"></canvas><figcaption>적벽대전을 상상해 그린 그림이에요.</figcaption></figure></div></div>
+<div class="wrap">
+<section id="battles"><h2>전투 이야기</h2><p>어떤 일이 먼저였을까요? 오래된 일부터 차례대로 읽어 봐요.</p><div id="battle-nav" class="jump" aria-label="전투 차례"></div><div id="battle-cards" class="battles"></div></section>
+<section id="people"><h2>주요 인물</h2><p>나라 이름을 누르면 그 나라를 세웠거나 그 세력에 속했던 사람들을 모아 볼 수 있어요.</p><div class="filters" aria-label="나라별 인물"><button type="button" data-team="전체" aria-pressed="true">모두</button><button type="button" data-team="위" aria-pressed="false">위</button><button type="button" data-team="촉" aria-pressed="false">촉</button><button type="button" data-team="오" aria-pressed="false">오</button><button type="button" data-team="후한" aria-pressed="false">삼국 이전</button></div><div class="people" id="person-cards"></div></section>
+<section id="kingdoms"><h2>세 나라는 어디에 있었나요?</h2><div class="kingdoms">
+<article class="note wei"><h3>위 · 북쪽</h3><p>220년, 조조의 아들 조비가 황제가 됐어요.</p></article>
+<article class="note shu"><h3>촉 · 남서쪽</h3><p>221년, 유비가 황제가 됐어요. 역사에서는 이 나라를 촉한이라고도 불러요.</p></article>
+<article class="note wu"><h3>오 · 남동쪽</h3><p>229년, 손권이 황제가 됐어요. 양쯔강 아랫물길을 중심으로 자리 잡았어요.</p></article>
+</div><details><summary>세 나라는 어떻게 끝났나요?</summary><p>263년에 위나라가 촉나라를 차지했어요. 265년에 위나라 대신 진나라가 들어섰어요. 280년에 진나라가 오나라까지 차지하면서 삼국 시대가 끝났어요.</p></details>
+<details><summary>역사책 《삼국지》와 소설 《삼국지연의》</summary><p>진수는 옛 기록을 모아 역사책 《삼국지》를 썼어요. 소설 《삼국지연의》에는 실제 인물과 사건에 상상을 더한 장면들이 나와요. 복숭아꽃 아래에서 유비, 관우, 장비가 형제처럼 지내기로 약속하는 도원결의가 그런 장면이에요.</p></details></section>
+<section id="quiz"><h2>기억나요? 그림 백과 퀴즈</h2><div class="quiz" id="quiz-box"></div></section>
+<section id="red-check" aria-labelledby="red-title">
+<h2 id="red-title">레드의 사실 검증</h2><p>본문에 검증 결과를 반영했어요. 아래 표에는 수정 전 표현과 판정을 기록해 두었어요.</p>
+<p><span class="red-mark g">fact 54건</span> · <span class="red-mark y">부분사실 6건</span> · <span class="red-mark r">거짓 1건</span></p>
+<p>초록은 근거가 확인된 주장, 노랑은 핵심은 맞지만 범위나 표현에 보완이 필요한 주장, 빨강은 원문이나 사료와 어긋나는 주장입니다. 여러 곳에 반복된 내용은 해당 행에서 함께 확인할 수 있습니다. 퀴즈는 정답의 사실관계를 검증했습니다.</p>
+<div class="red-table-scroll" tabindex="0" role="region" aria-label="사실 검증 표">
+<table class="red-table" aria-labelledby="red-title">
+<thead><tr><th scope="col">위치</th><th scope="col">수정 전 페이지의 주장</th><th scope="col">검증 결과와 근거</th><th scope="col" class="red-result">판정</th></tr></thead>
+<tbody>
+<tr><td>첫 화면</td><th scope='row'>큰 강에서 배들이 맞닥뜨렸다.</th><td>적벽에서 양측 수군이 맞섰고, 주유 측은 불을 이용해 조조의 배를 공격했다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷54'>《삼국지》 주유전·노숙전·여몽전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>첫 화면</td><th scope='row'>북쪽에서 조조와 원소가 맞섰다.</th><td>관도는 황허 남쪽에 있었지만 중국 북부의 전장이었다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷01'>《삼국지》 무제기</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>첫 화면 그림</td><th scope='row'>달이 뜬 밤에 적벽의 배들이 다가왔다.</th><td>수전은 기록에 나온다. 달빛과 그림에 나온 배의 배치는 삽화의 연출이다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷54'>《삼국지》 주유전·노숙전·여몽전</a></td><td class='red-result'><span class='red-mark y'>부분사실</span></td></tr>
+<tr><td>관도대전</td><th scope='row'>200년에 조조와 원소가 관도에서 싸웠다.</th><td>건안 5년의 전투다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷01'>《삼국지》 무제기</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>관도대전</td><th scope='row'>두 사람이 더 넓은 땅을 다스리려 맞섰다.</th><td>북부 패권 경쟁이었다. 후한 황제를 둘러싼 정치적 주도권도 걸려 있었다.<br><a href='https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/4d765733-dc96-43ee-8243-248abea243bd/content'>드 크레스피니 · 삼국 시대 연구 I</a></td><td class='red-result'><span class='red-mark y'>부분사실</span></td></tr>
+<tr><td>관도대전</td><th scope='row'>원소 쪽 병력이 더 많았고 조조가 이겼다.</th><td>전력 차이와 조조의 승리는 확인된다. 사료에 나오는 정확한 병력 수에는 불확실성이 있다.<br><a href='https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/4d765733-dc96-43ee-8243-248abea243bd/content'>드 크레스피니 · 삼국 시대 연구 I</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>관도대전</td><th scope='row'>승리 뒤 조조는 북쪽에서 세력을 키웠다.</th><td>조조는 이후 원소 일가의 세력을 제압했다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷01'>《삼국지》 무제기</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>관도대전</td><th scope='row'>당시 위·촉·오는 아직 세워지지 않았다.</th><td>세 왕조의 황제 즉위는 각각 220·221·229년이다.<br><a href='https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/4d765733-dc96-43ee-8243-248abea243bd/content'>드 크레스피니 · 삼국 시대 연구 I</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>적벽대전</td><th scope='row'>208년에 적벽대전이 벌어졌다.</th><td>건안 13년의 남정과 적벽 교전을 가리킨다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷54'>《삼국지》 주유전·노숙전·여몽전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>적벽대전</td><th scope='row'>북쪽에서 세력을 키운 조조가 남쪽으로 내려왔다.</th><td>조조가 208년 형주로 진군한 뒤 적벽에서 맞섰다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷01'>《삼국지》 무제기</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>적벽대전</td><th scope='row'>손권과 유비가 조조에 맞서 힘을 합쳤다.</th><td>손권은 주유 등을 보내 유비 측과 함께 조조군을 상대했다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷32'>《삼국지》 선주전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>적벽대전</td><th scope='row'>손권 측 주유가 군대를 이끌었다.</th><td>주유는 정보 등과 함께 손권 측 군대를 지휘했다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷54'>《삼국지》 주유전·노숙전·여몽전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>적벽대전</td><th scope='row'>조조는 적벽에서 물러났다.</th><td>패전 뒤 남쪽에서 철수했다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷54'>《삼국지》 주유전·노숙전·여몽전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>적벽대전</td><th scope='row'>손권과 유비는 전투 뒤 각자 세력을 키웠다.</th><td>손권은 장강 방면 기반을 유지했고 유비는 형주 남부에서 세력을 확보했다.<br><a href='https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/4d765733-dc96-43ee-8243-248abea243bd/content'>드 크레스피니 · 삼국 시대 연구 I</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>적벽대전</td><th scope='row'>적벽은 훗날 삼국이 나뉘는 데 중요한 전투였다.</th><td>조조의 남진을 막고 손권·유비의 독자적 세력 형성에 영향을 주었다는 역사적 평가다.<br><a href='https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/4d765733-dc96-43ee-8243-248abea243bd/content'>드 크레스피니 · 삼국 시대 연구 I</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>적벽대전</td><th scope='row'>제갈량이 배로 화살을 얻는 이야기는 《삼국지연의》에 나온다.</th><td>소설 제46회에 나온다.<br><a href='https://zh.wikisource.org/wiki/三國演義/第046回'>《삼국지연의》 제46회</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>적벽대전</td><th scope='row'>소설에서 제갈량은 배에 짚 인형을 실었다.</th><td>제46회 원문은 배 양옆에 束草, 곧 풀을 묶은 다발을 늘어놓았다고 쓴다.<br><a href='https://zh.wikisource.org/wiki/三國演義/第046回'>《삼국지연의》 제46회</a></td><td class='red-result'><span class='red-mark r'>거짓</span></td></tr>
+<tr><td>이릉대전</td><th scope='row'>유비와 손권 측의 전쟁은 221년에 시작됐고 육손은 222년에 이겼다.</th><td>유비의 출병과 육손의 반격·승리 시점이 일치한다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷58'>《삼국지》 육손전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>이릉대전</td><th scope='row'>손권 쪽이 형주를 차지했다.</th><td>여몽이 관우가 지키던 형주 관할 지역을 빼앗았다. 형주 전체로 읽으면 범위가 넓다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷54'>《삼국지》 주유전·노숙전·여몽전</a></td><td class='red-result'><span class='red-mark y'>부분사실</span></td></tr>
+<tr><td>이릉대전</td><th scope='row'>유비의 동료 관우가 목숨을 잃었다.</th><td>관우는 손권 측에 붙잡혀 죽었다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷36'>《삼국지》 관우전·장비전·조운전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>이릉대전</td><th scope='row'>유비는 관우가 죽은 뒤 오와 싸우러 갔다.</th><td>관우의 죽음과 형주 상실 뒤 유비가 손권을 공격했다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷32'>《삼국지》 선주전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>이릉대전</td><th scope='row'>육손이 오군을 지휘해 유비군을 물리쳤다.</th><td>손권이 임명한 육손이 222년 유비군을 격파했다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷58'>《삼국지》 육손전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>이릉대전</td><th scope='row'>유비는 패배 뒤 물러났다.</th><td>유비는 백제성 방면으로 퇴각했다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷32'>《삼국지》 선주전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>이릉대전</td><th scope='row'>이후 촉과 오는 다시 힘을 합쳤다.</th><td>화해가 진행됐고, 유비 사후 등지가 오에 사신으로 가 동맹을 복원했다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷45'>《삼국지》 등지전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>오장원</td><th scope='row'>234년 촉의 제갈량이 북상해 위를 상대했다.</th><td>제갈량은 마지막 북벌 때 위수 남쪽 오장원에 진을 쳤다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷35'>《삼국지》 제갈량전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>오장원</td><th scope='row'>위군을 이끈 사마의와 제갈량이 오래 대치했다.</th><td>《제갈량전》은 양군의 대치가 100여 일 이어졌다고 기록한다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷35'>《삼국지》 제갈량전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>오장원</td><th scope='row'>제갈량이 병으로 죽자 촉군은 돌아갔다.</th><td>제갈량이 군중에서 사망한 뒤 촉군이 퇴각했다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷35'>《삼국지》 제갈량전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>오장원</td><th scope='row'>제갈공명과 제갈량은 같은 사람이다.</th><td>성은 제갈, 이름은 량, 자는 공명이다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷35'>《삼국지》 제갈량전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>촉 멸망</td><th scope='row'>263년에 위가 촉을 정복하려 군대를 보냈다.</th><td>위는 종회·등애 등을 보내 촉을 공격했다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷28'>《삼국지》 등애전·종회전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>촉 멸망</td><th scope='row'>강유는 검각에서 종회군을 막았다.</th><td>종회는 검각을 돌파하지 못했다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷44'>《삼국지》 강유전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>촉 멸망</td><th scope='row'>등애는 다른 길로 성도 가까이까지 진군했다.</th><td>등애는 음평에서 우회해 면죽을 거쳐 성도 쪽으로 진군했다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷28'>《삼국지》 등애전·종회전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>촉 멸망</td><th scope='row'>유선이 싸움을 그만두기로 하면서 촉이 끝났다.</th><td>촉의 황제 유선이 위의 등애에게 항복했다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷33'>《삼국지》 후주전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>인물 · 조조</td><th scope='row'>조조는 위에 속한다.</th><td>위의 기반을 닦았고 위왕이 됐다. 조위 왕조의 황제 즉위는 조조가 죽은 뒤 조비 때다.<br><a href='https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/4d765733-dc96-43ee-8243-248abea243bd/content'>드 크레스피니 · 삼국 시대 연구 I</a></td><td class='red-result'><span class='red-mark y'>부분사실</span></td></tr>
+<tr><td>인물 · 조비</td><th scope='row'>조비는 조조의 아들이며 220년 위의 첫 황제가 됐다.</th><td>조조를 이은 조비가 후한 헌제로부터 제위를 넘겨받았다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷02'>《삼국지》 문제기</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>인물 · 유비</td><th scope='row'>적벽에서 손권과 연합한 유비는 훗날 촉의 첫 황제가 됐다.</th><td>유비는 적벽 연합에 참여했고 221년에 황제로 즉위했다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷32'>《삼국지》 선주전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>인물 · 제갈량</td><th scope='row'>제갈량은 유비를 도왔다.</th><td>유비를 섬겼고 유비가 황제가 된 뒤 승상을 지냈다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷35'>《삼국지》 제갈량전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>인물 · 관우·장비</td><th scope='row'>관우와 장비는 유비를 도운 장수였고, 관우는 유비와 오랫동안 함께했다.</th><td>두 사람은 유비의 초기 세력에 참여했고 오래 함께했다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷36'>《삼국지》 관우전·장비전·조운전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>인물 · 관우</td><th scope='row'>관우는 촉으로 분류된다.</th><td>유비의 장수였다. 관우는 219년 무렵 사망했고 촉한의 황제 즉위는 221년이다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷36'>《삼국지》 관우전·장비전·조운전</a></td><td class='red-result'><span class='red-mark y'>부분사실</span></td></tr>
+<tr><td>인물 · 장비</td><th scope='row'>장비는 촉에 속한다.</th><td>유비가 황제로 즉위한 뒤 장비는 거기장군에 임명됐다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷36'>《삼국지》 관우전·장비전·조운전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>인물 · 조운</td><th scope='row'>조운은 유비를 도운 장수로, 장판에서 어린 유선을 지켰다.</th><td>《조운전》은 장판에서 조운이 어린 유선과 감부인을 보호했다고 기록한다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷36'>《삼국지》 관우전·장비전·조운전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>인물 · 유선</td><th scope='row'>유선은 유비의 아들이며 촉의 마지막 황제다.</th><td>유비를 계승했고 263년에 항복했다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷33'>《삼국지》 후주전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>인물 · 노숙</td><th scope='row'>노숙은 손권과 유비의 적벽 연합을 도왔다.</th><td>노숙은 유비 측과 접촉하고 손권에게 조조에 맞설 것을 권했다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷54'>《삼국지》 주유전·노숙전·여몽전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>인물 · 여몽</td><th scope='row'>여몽은 손권을 도왔고 관우가 지키던 형주를 공격하는 데 앞장섰다.</th><td>여몽이 지휘한 작전으로 손권은 관우가 관할하던 지역을 확보했다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷54'>《삼국지》 주유전·노숙전·여몽전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>인물 · 원소</td><th scope='row'>원소는 삼국 성립 전 북쪽의 유력자였으며 관도에서 조조와 맞섰다.</th><td>후한 말 원소는 황허 북쪽에 넓은 기반을 확보했다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷06'>《삼국지》 원소전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>세 나라 · 위</td><th scope='row'>위는 북쪽에 자리했다.</th><td>위의 지배 기반은 중국 북부였다.<br><a href='https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/4d765733-dc96-43ee-8243-248abea243bd/content'>드 크레스피니 · 삼국 시대 연구 I</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>세 나라 · 촉</td><th scope='row'>촉은 남서쪽에 자리했다.</th><td>성도와 쓰촨 분지가 중심이었다.<br><a href='https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/4d765733-dc96-43ee-8243-248abea243bd/content'>드 크레스피니 · 삼국 시대 연구 I</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>세 나라 · 촉</td><th scope='row'>221년에 유비가 황제가 됐다.</th><td>《선주전》은 221년 즉위를 기록한다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷32'>《삼국지》 선주전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>세 나라 · 촉</td><th scope='row'>촉을 촉한이라고도 부른다.</th><td>유비 정권이 내세운 국호는 한이며 역사에서는 촉한이라고도 부른다.<br><a href='https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/4d765733-dc96-43ee-8243-248abea243bd/content'>드 크레스피니 · 삼국 시대 연구 I</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>세 나라 · 오</td><th scope='row'>오는 남동쪽에 자리했고 양쯔강 하류가 중심이었다.</th><td>장강 하류에 핵심 기반을 뒀고 지배 영역은 중류와 더 남쪽에도 걸쳤다.<br><a href='https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/4d765733-dc96-43ee-8243-248abea243bd/content'>드 크레스피니 · 삼국 시대 연구 I</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>세 나라 · 오</td><th scope='row'>229년에 손권이 황제가 됐다.</th><td>《오주전》은 황룡 원년에 즉위했다고 기록한다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷47'>《삼국지》 오주전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>세 나라 · 멸망</td><th scope='row'>265년에 위 대신 진이 들어섰다.</th><td>265년 표기는 역사 연구에서도 쓰인다. 당시 음력 12월을 현대 양력으로 환산하면 266년이다.<br><a href='https://openresearch-repository.anu.edu.au/items/1872fd6f-d492-4179-94ca-62f8722fb9b4'>드 크레스피니 · 서진 연구</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>세 나라 · 멸망</td><th scope='row'>280년 진이 오를 정복하며 삼국 시대가 끝났다.</th><td>서진이 손호의 항복을 받아 통일했다.<br><a href='https://openresearch-repository.anu.edu.au/items/1872fd6f-d492-4179-94ca-62f8722fb9b4'>드 크레스피니 · 서진 연구</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>책과 소설</td><th scope='row'>진수가 옛 기록을 모아 역사서 《삼국지》를 썼다.</th><td>《삼국지》는 진수가 편찬했다.<br><a href='https://zh.wikisource.org/wiki/三國志'>진수 《삼국지》</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>책과 소설</td><th scope='row'>《삼국지연의》는 실제 인물과 사건에 상상으로 만든 장면을 더한 소설이다.</th><td>유비·관우·장비는 역사서에도 등장하고 소설은 이들에게 도원결의 장면을 부여한다.<br><a href='https://jameelcentre.ashmolean.org/collection/7/10231/10265/all/per_page/50/offset/0/sort_by/sort_order/object/11534'>애슈몰린 박물관 · 도원결의</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>책과 소설</td><th scope='row'>유비·관우·장비가 복숭아꽃 아래서 의형제를 맺는 도원결의가 소설에 나온다.</th><td>애슈몰린 박물관은 이 장면을 소설의 일화로 설명한다.<br><a href='https://jameelcentre.ashmolean.org/collection/7/10231/10265/all/per_page/50/offset/0/sort_by/sort_order/object/11534'>애슈몰린 박물관 · 도원결의</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>용어</td><th scope='row'>대치는 서로 마주 보고 버티는 일이다.</th><td>이 페이지에서 쓰는 군사적 의미에 맞는 쉬운 풀이다.</td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>용어</td><th scope='row'>수도는 나라를 다스리는 사람이 머무는 중요한 도시다.</th><td>수도는 국가 통치의 중심 도시다. 통치자의 거주 자체로 수도가 결정되지는 않는다.</td><td class='red-result'><span class='red-mark y'>부분사실</span></td></tr>
+<tr><td>용어</td><th scope='row'>장수는 군대를 이끄는 사람이다.</th><td>삼국지의 군사 지휘관을 설명하는 문맥에 맞는다.</td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>퀴즈 정답</td><th scope='row'>적벽에서 유비의 연합 상대는 손권이다.</th><td>《선주전》과 《주유전》이 연합을 뒷받침한다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷54'>《삼국지》 주유전·노숙전·여몽전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>퀴즈 정답</td><th scope='row'>오장원에서 사마의와 맞선 사람은 제갈공명이다.</th><td>《제갈량전》이 양군의 대치를 기록한다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷35'>《삼국지》 제갈량전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+<tr><td>퀴즈 정답</td><th scope='row'>이릉에서 오군을 지휘한 사람은 육손이다.</th><td>《육손전》이 지휘와 승리를 기록한다.<br><a href='https://zh.wikisource.org/wiki/三國志/卷58'>《삼국지》 육손전</a></td><td class='red-result'><span class='red-mark g'>fact</span></td></tr>
+</tbody></table></div></section>
+</div>
+</main>
+<footer class="wrap"><details><summary>어른과 함께 보는 참고 자료</summary><p><a href="https://www.britannica.com/event/Three-Kingdoms">브리태니커의 삼국 시대</a> · <a href="https://www.eastasianhistory.org/sites/default/files/article-content/01/EAH01_01.pdf">역사학자 레이프 드 크레스피니의 삼국 시대 연구</a> · <a href="https://jameelcentre.ashmolean.org/collection/7/10231/10265/all/per_page/50/offset/0/sort_by/sort_order/object/11534">애슈몰린 박물관의 도원결의 그림</a></p></details></footer>
+<script>
+const battles = [
+  ["guandu","200년","관도대전","조조와 원소","조조와 원소는 북쪽의 주도권을 두고 맞섰어요. 조조는 후한의 황제를 곁에 두고 있었어요.","원소 쪽에는 사람이 더 많았지만, 조조가 이겼어요.","조조는 그 뒤로 북쪽에서 힘을 더 키웠어요.","전투 전에는 아직 위·촉·오가 세워지기 전이었어요.","field"],
+  ["red-cliffs","208년","적벽대전","조조 ↔ 손권·유비","북쪽에서 힘을 키운 조조가 큰 강이 있는 남쪽으로 내려왔어요.","손권과 유비가 힘을 합쳤어요. 손권 쪽의 주유가 군대를 이끌었고, 조조는 물러났어요.","손권과 유비 쪽은 각자 힘을 키울 수 있었어요. 훗날 세 나라가 나뉘어 서는 데 중요한 일이었어요.","소설 《삼국지연의》에서 제갈량은 배 양옆에 풀을 묶은 다발을 놓고, 그 다발에 꽂힌 화살을 얻어요.","river"],
+  ["yiling","221~222년","이릉대전","유비 ↔ 손권·육손","손권 쪽은 형주에서 관우가 지키던 땅을 빼앗았어요. 유비의 동료 관우는 붙잡혀 목숨을 잃었어요. 그 뒤 유비는 오나라와 싸우러 갔어요.","오나라의 육손이 유비의 군대를 물리쳤어요.","유비는 물러났어요. 시간이 지나 촉과 오는 다시 힘을 합쳤어요.","221년에 싸움이 시작됐고, 육손이 이긴 해는 222년이에요.","forest"],
+  ["wuzhang","234년","오장원 대치","제갈공명 ↔ 사마의","촉의 제갈공명이 북쪽으로 올라가 위나라를 상대했어요.","오장원에서 위의 사마의와 마주했어요. 두 군대는 오랫동안 서로를 살폈어요.","제갈공명이 병으로 세상을 떠나자 촉나라 군대는 돌아갔어요.","대치는 서로 마주 보고 버티는 일이에요. 제갈공명은 제갈량과 같은 사람이에요.","plains"],
+  ["shu-end","263년","촉나라가 끝난 전쟁","등애·종회 ↔ 강유·유선","위나라가 촉나라를 차지하려고 군대를 보냈어요.","촉의 강유가 종회의 군대를 막았어요. 그동안 위의 등애는 다른 길로 촉의 수도 성도 가까이 갔어요.","촉의 황제 유선이 싸움을 그만두기로 했어요. 촉나라는 여기서 끝났어요.","수도는 나라를 다스리는 일의 중심이 되는 도시예요.","mountains"]
+];
+
+const people = [
+  ["위","조조","북쪽에서 힘을 키워 위나라의 바탕을 만들었어요. 관도에서 원소를 이겼고, 적벽에서는 손권과 유비에게 밀려 물러났어요. 조조가 죽은 뒤 아들 조비가 위나라의 첫 황제가 됐어요.","guandu"],
+  ["위","조비","조조의 아들이에요. 220년에 위나라의 첫 황제가 됐어요."],
+  ["위","사마의","오장원에서 위나라 군대를 이끌었어요. 촉의 제갈공명과 오랫동안 마주했어요.","wuzhang"],
+  ["위","등애","촉나라의 수도 성도 가까이까지 군대를 이끌었어요.","shu-end"],
+  ["위","종회","등애와 다른 길로 촉을 향했어요. 검각에서 강유의 군대에 막혔어요.","shu-end"],
+  ["촉","유비","손권과 힘을 합쳐 적벽에서 조조를 막았어요. 뒤에 촉나라의 첫 황제가 됐어요.","red-cliffs"],
+  ["촉","제갈공명 · 제갈량","이름은 제갈량이고 공명으로도 불렸어요. 유비를 도왔고, 오장원에서 사마의와 맞섰어요.","wuzhang"],
+  ["촉","관우","유비와 오랫동안 함께한 장수예요. 형주에서 땅을 지키다가 손권 쪽에 붙잡혀 목숨을 잃었어요. 그 뒤 유비가 촉나라의 첫 황제가 됐어요.","yiling"],
+  ["촉","장비","관우와 함께 유비를 도운 장수예요. 장수는 군대를 이끄는 사람이에요."],
+  ["촉","조운","유비를 도운 장수예요. 장판에서 어린 유선을 지켰어요."],
+  ["촉","유선","유비의 아들이에요. 촉나라의 마지막 황제였어요.","shu-end"],
+  ["촉","강유","촉나라를 지킨 장수예요. 촉나라가 끝나기 전 위의 종회와 맞섰어요.","shu-end"],
+  ["오","손권","적벽에서 유비와 힘을 모았어요. 229년 오나라의 황제가 됐어요.","red-cliffs"],
+  ["오","주유","적벽에서 손권 쪽 군대를 이끈 장수예요.","red-cliffs"],
+  ["오","노숙","적벽에서 손권과 유비가 힘을 합치도록 도왔어요.","red-cliffs"],
+  ["오","여몽","손권을 도운 장수예요. 형주에서 관우가 지키던 땅을 차지하는 데 앞장섰어요.","yiling"],
+  ["오","육손","이릉에서 손권 쪽 군대를 이끌어 유비를 물리쳤어요.","yiling"],
+  ["후한","원소","북쪽에서 큰 힘을 가진 사람이었어요. 관도에서 조조와 맞섰어요.","guandu"]
+];
+
+const battleNames = Object.fromEntries(battles.map(([id, , name]) => [id, name]));
+document.querySelector("#battle-nav").innerHTML = battles.map(([id, , name]) =>
+  '<a href="#'+id+'">'+name+'</a>').join("");
+document.querySelector("#battle-cards").innerHTML = battles.map(([id, year, name, teams, why, event, result, detail, art]) =>
+  '<article class="battle" id="'+id+'"><canvas data-art="'+art+'" width="700" height="280" role="img" aria-label="'+name+'의 배경을 그린 만화"></canvas><div class="copy"><span class="year">'+year+'</span><h3>'+name+'</h3><p class="teams">'+teams+'</p><dl class="steps"><div><dt>왜?</dt><dd>'+why+'</dd></div><div><dt>그날</dt><dd>'+event+'</dd></div><div><dt>그 뒤</dt><dd>'+result+'</dd></div></dl><details><summary>조금 더 읽기</summary><p>'+detail+'</p></details></div></article>').join("");
+
+const peopleList = document.querySelector("#person-cards");
+peopleList.innerHTML = people.map(([team, name, description, battle]) =>
+  '<article class="person" data-team="'+team+'"><span class="crest">'+(team === "후한" ? "漢" : team)+'</span><h3>'+name+'</h3><p>'+description+'</p>' +
+  (battle ? '<a href="#'+battle+'">'+battleNames[battle]+' 보기 ↗</a>' : '')+'</article>').join("");
+const filters = [...document.querySelectorAll(".filters button")];
+filters.forEach(button => button.addEventListener("click", () => {
+  filters.forEach(option => option.setAttribute("aria-pressed", String(option === button)));
+  [...peopleList.children].forEach(card => {
+    card.hidden = button.dataset.team !== "전체" && card.dataset.team !== button.dataset.team;
+  });
+}));
+
+const quiz = [
+  ["적벽에서 유비와 힘을 합친 사람은?", "손권", ["원소","손권","사마의"]],
+  ["오장원에서 사마의와 마주한 사람은?", "제갈공명", ["제갈공명","조비","육손"]],
+  ["이릉에서 오나라 군대를 이끈 사람은?", "육손", ["주유","조조","육손"]]
+];
+document.querySelector("#quiz-box").innerHTML = quiz.map(([question, answer, options]) =>
+  '<fieldset data-answer="'+answer+'"><legend>'+question+'</legend><div class="options">'+options.map(option =>
+    '<button type="button" aria-pressed="false">'+option+'</button>').join("")+'</div><p class="feedback" role="status"></p></fieldset>').join("");
+document.querySelectorAll("fieldset[data-answer]").forEach(field => {
+  const options = [...field.querySelectorAll("button")];
+  options.forEach(button => button.addEventListener("click", () => {
+    options.forEach(option => option.setAttribute("aria-pressed", String(option === button)));
+    field.querySelector(".feedback").textContent = button.textContent === field.dataset.answer
+      ? "맞아요! "+field.dataset.answer+"이에요."
+      : "다른 답을 골라 볼까요?";
+  }));
+});
+
+const palettes = {
+  river: ["#342e54","#e8a46a","#5a5577","#35617a","#ffc46d"],
+  field: ["#f4cf8c","#fff0ba","#b7765a","#bf8d54","#fff0ad"],
+  forest: ["#f0b27b","#ffe5ab","#a16056","#80714b","#ffe08a"],
+  plains: ["#a0afc5","#f4cdad","#676c8d","#888179","#fff0c5"],
+  mountains: ["#8c9fae","#e8cfaa","#677886","#536f64","#f9deb1"]
+};
+
+function drawScene(canvas, kind, wide = false) {
+  const ctx = canvas.getContext("2d");
+  const [sky, glow, ridge, ground, sun] = palettes[kind];
+  const w = 700, h = 280;
+  ctx.scale(canvas.width / w, canvas.height / h);
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+  function path(points, fill, stroke = "#272638", line = 3) {
+    ctx.beginPath();
+    points.forEach(([x,y], i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+    if (fill) { ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = line; ctx.stroke(); }
+  }
+  function circle(x,y,r,fill) {
+    ctx.beginPath(); ctx.arc(x,y,r,0,2*Math.PI);
+    ctx.fillStyle = fill; ctx.fill();
+  }
+  const gradient = ctx.createLinearGradient(0,0,0,h);
+  gradient.addColorStop(0,sky); gradient.addColorStop(1,glow);
+  ctx.fillStyle = gradient; ctx.fillRect(0,0,w,h);
+  circle(533,65,40,sun);
+  for (let i=0;i<24;i++) circle((i*83+31)%690, (i*29+13)%112, i%4 ? 1 : 2, "#fff3c699");
+  path([[0,140],[63,77],[103,114],[170,70],[242,137],[319,91],[390,138],[447,113],[507,143],[604,87],[700,117],[700,211],[0,211]],ridge);
+  path([[0,156],[101,148],[190,167],[309,151],[445,166],[549,151],[700,156],[700,280],[0,280]],ground);
+  for (let i=0;i<23;i++) {
+    const x=(i*127+23)%680, y=177+(i*31)%100;
+    path([[x,y],[x+12+i%4*5,y-2]],null,kind==="river" ? "#e3bf8b96" : "#f7d29899",2);
+  }
+
+  function flag(x,y,color,label,size=1) {
+    ctx.save(); ctx.translate(x,y); ctx.scale(size,size);
+    path([[0,63],[0,-22]],null,"#282435",4);
+    path([[1,-22],[47,-20],[39,-6],[48,7],[1,4]],color);
+    ctx.font="bold 18px Malgun Gothic, sans-serif"; ctx.fillStyle="#211f30";
+    ctx.fillText(label,13,0); ctx.restore();
+  }
+  function boat(x,y,scale,color,label) {
+    ctx.save(); ctx.translate(x,y); ctx.scale(scale,scale);
+    path([[-88,7],[-43,18],[53,15],[91,-4],[69,26],[-51,31]],"#a66750");
+    path([[-52,12],[56,11]],null,"#fff0ad");
+    path([[-10,13],[-10,-87]],null,"#2f2638",5);
+    path([[-9,-75],[44,-65],[57,-14],[-9,-22]],color);
+    path([[0,-61],[43,-55]],null,"#fff3ce",2);
+    path([[0,-47],[48,-41]],null,"#fff3ce",2);
+    path([[0,-33],[51,-27]],null,"#fff3ce",2);
+    flag(-62,-3,color,label,.72); ctx.restore();
+  }
+  function tent(x,y,size,color,label) {
+    ctx.save();ctx.translate(x,y);ctx.scale(size,size);
+    path([[-48,18],[-15,-35],[15,-35],[53,18]],color);
+    path([[-19,18],[0,-18],[17,18]],"#514257");
+    flag(18,-30,color,label,.72);ctx.restore();
+  }
+  if (kind === "river") {
+    boat(171,212,.78,"#9fbddc","조");
+    boat(526,174,.5,"#e2a58f","손");
+    boat(425,225,wide?1.16:.93,"#e7aa8b","손");
+    boat(594,244,.65,"#afd4a1","유");
+  } else {
+    if (kind === "forest" || kind === "mountains") {
+      for (let i=0;i<11;i++) {
+        const x=i*68-10,y=169+(i*23)%48;
+        path([[x-22,y+7],[x,y-39],[x+22,y+7]],"#4f665a");
+        path([[x,y+7],[x,y+19]],null,"#443342");
+      }
+    }
+    const sides = {field:["조","원"],forest:["유","육"],plains:["촉","위"],mountains:["촉","위"]}[kind];
+    tent(144,220,.98,"#b6d4a4",sides[0]);
+    tent(541,219,1.08,"#c0d0e7",sides[1]);
+    if (kind === "mountains") {
+      path([[260,280],[392,280],[342,224],[374,174],[354,174],[302,223]],"#dfbd83","#463f4b",2);
+    }
+  }
+}
+drawScene(document.querySelector("#cover"), "river", true);
+document.querySelectorAll("canvas[data-art]").forEach(canvas => drawScene(canvas,canvas.dataset.art));
+</script>
+</body>
+</html>
